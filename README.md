@@ -2,13 +2,13 @@
 
 Plug in a MIDI keyboard, play, and watch your notes appear as sheet music on a grand staff in real time, with a sampled piano sounding as you play. Play it back with the notes highlighted as they sound, and save the result as MusicXML, MIDI, PDF, or MP3.
 
-**Use it now: [https://midi-music-app.onrender.com/](https://midi-music-app.onrender.com/)** (Chrome or Edge, with a MIDI keyboard plugged in).
+**Use it now: [https://knittingcat.github.io/midi-music-app/](https://knittingcat.github.io/midi-music-app/)** (Chrome or Edge, with a MIDI keyboard plugged in).
 
 The whole app runs in the browser: `public/` is a self-contained static site (page, script, and vendored libraries), so it can be hosted anywhere static files can, or run locally through the small Node launcher.
 
 ## Hosted (static site)
 
-The site above is deployed on Render from this repo's `main` branch and updates on every push. To host your own copy, deploy the `public/` directory as a static site — no build step. `render.yaml` in the repo is a [Render](https://render.com) blueprint that does exactly that (publish directory `./public`); creating a Static Site by hand with publish directory `public` and an empty build command works too. Web MIDI needs a secure context, which any `https://` host provides.
+The site above is deployed on GitHub Pages from this repo's `main` branch and updates on every push (`.github/workflows/pages.yml` publishes `public/`). To host your own copy, deploy the `public/` directory as a static site on any host — no build step. Web MIDI needs a secure context, which any `https://` host provides.
 
 ## Run locally
 
