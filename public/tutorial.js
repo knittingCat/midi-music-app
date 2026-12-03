@@ -17,8 +17,10 @@ const tutTracksEl = document.getElementById('tutTracks');
 const tutCanvas = document.getElementById('tutCanvas');
 const tutSeek = document.getElementById('tutSeek');
 const tutTime = document.getElementById('tutTime');
+const tutFullscreen = document.getElementById('tutFullscreen');
 
-const TUT_HEIGHT = 460;
+const TUT_NORMAL_HEIGHT = 460;
+let tutHeight = TUT_NORMAL_HEIGHT; // grows to fill the screen in full screen
 const TUT_KEYBOARD_HEIGHT = 90;
 const TUT_MIN_WHITE_KEYS = 22;
 const TUT_LOOKAHEAD_SEC = 1.5;
@@ -296,12 +298,15 @@ function keyAtX(x) {
 }
 
 function sizeTutCanvas() {
+  tutHeight = document.fullscreenElement === tutorialView
+    ? Math.max(300, Math.floor(window.innerHeight - tutCanvas.getBoundingClientRect().top - 80))
+    : TUT_NORMAL_HEIGHT;
   const width = Math.max(320, Math.floor(tutCanvas.clientWidth || tutCanvas.parentElement.clientWidth));
   const ratio = window.devicePixelRatio || 1;
-  if (!tutLayout || tutLayout.width !== width || tutCanvas.height !== Math.round(TUT_HEIGHT * ratio)) {
+  if (!tutLayout || tutLayout.width !== width || tutCanvas.height !== Math.round(tutHeight * ratio)) {
     tutCanvas.width = Math.round(width * ratio);
-    tutCanvas.height = Math.round(TUT_HEIGHT * ratio);
-    tutCanvas.style.height = `${TUT_HEIGHT}px`;
+    tutCanvas.height = Math.round(tutHeight * ratio);
+    tutCanvas.style.height = `${tutHeight}px`;
     if (song) tutLayout = buildLayout(width);
   }
   return ratio;
@@ -312,9 +317,9 @@ function drawTut() {
   const ctx = tutCanvas.getContext('2d');
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   const width = tutCanvas.width / ratio;
-  const fallH = TUT_HEIGHT - TUT_KEYBOARD_HEIGHT;
+  const fallH = tutHeight - TUT_KEYBOARD_HEIGHT;
   ctx.fillStyle = '#16161a';
-  ctx.fillRect(0, 0, width, TUT_HEIGHT);
+  ctx.fillRect(0, 0, width, tutHeight);
   if (!song) return;
 
   const seconds = Number(tutZoom.value) || 4;
@@ -388,7 +393,7 @@ tutCanvas.addEventListener('click', (e) => {
   if (!song) return;
   const rect = tutCanvas.getBoundingClientRect();
   const x = e.clientX - rect.left, y = e.clientY - rect.top;
-  const fallH = TUT_HEIGHT - TUT_KEYBOARD_HEIGHT;
+  const fallH = tutHeight - TUT_KEYBOARD_HEIGHT;
   if (y >= fallH) return;
   const pitch = keyAtX(x);
   if (pitch === null) return;
@@ -490,10 +495,22 @@ tutSeek.addEventListener('input', () => {
 tutSeek.addEventListener('change', () => { tutSeeking = false; });
 
 document.addEventListener('keydown', (e) => {
-  if (tutorialView.hidden || !song || e.key !== ' ') return;
-  if (['INPUT', 'SELECT', 'BUTTON'].includes(e.target.tagName)) return;
+  if (tutorialView.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (['INPUT', 'SELECT'].includes(e.target.tagName)) return;
+  if (e.key.toLowerCase() === 'f') { e.preventDefault(); toggleTutFullscreen(); return; }
+  if (e.key !== ' ' || !song || e.target.tagName === 'BUTTON') return; // a focused button handles space itself
   e.preventDefault();
   tutPlayBtn.click();
+});
+
+function toggleTutFullscreen() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else tutorialView.requestFullscreen?.();
+}
+tutFullscreen.addEventListener('click', toggleTutFullscreen);
+document.addEventListener('fullscreenchange', () => {
+  tutFullscreen.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+  drawTut();
 });
 
 window.addEventListener('resize', () => { if (!tutorialView.hidden) drawTut(); });

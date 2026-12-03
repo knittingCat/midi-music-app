@@ -74,6 +74,7 @@ Open the **Tutorial** tab and choose a `.mid` file: the notes fall onto an on-sc
 - **Hide a note:** click it as it falls. Click a track's checkbox in the list to hide the whole track.
 - **Play hidden notes:** when ticked, hidden notes still sound; when off (the default) they are silent, so you can play them yourself.
 - **Outline hidden notes:** draws hidden notes as faint dashed outlines so you can click one to show it again. **Show all notes** restores everything.
+- **Full screen:** the Full screen button (or the F key; Esc to leave) fills the screen with the falling notes and keeps the controls on top.
 - Drum channels start hidden and never sound (the sampler is piano only).
 
 ## How it works

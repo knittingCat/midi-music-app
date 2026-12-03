@@ -61,6 +61,7 @@
   #tutCanvas { display: block; width: 100%; background: #16161a; border-radius: 8px; cursor: pointer; }
   #tutSeek { width: 100%; margin-top: 8px; }
   .tut-stage .status-line { padding: 4px 0; }
+  #tutorialView:fullscreen { background: var(--bg); overflow: auto; }
   @media (max-width: 760px) { .tut-main { flex-direction: column; } .tut-tracks { width: auto; align-self: stretch; } }
   @media print {
     @page { margin: 12mm; }
@@ -151,6 +152,7 @@
       <input type="checkbox" id="tutGhosts" /> Outline hidden notes
     </label>
     <button id="tutShowAll" class="secondary" disabled>Show all notes</button>
+    <button id="tutFullscreen" class="secondary" title="Fill the screen (F)">Full screen</button>
   </div>
   <div id="tutStatus" class="status-line">Choose a MIDI file to begin. Click a falling note to hide it.</div>
   <div class="tut-main">
