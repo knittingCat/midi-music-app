@@ -504,8 +504,9 @@ document.addEventListener('keydown', (e) => {
 });
 
 function toggleTutFullscreen() {
-  if (document.fullscreenElement) document.exitFullscreen();
-  else tutorialView.requestFullscreen?.();
+  if (document.fullscreenElement) { document.exitFullscreen(); return; }
+  if (!tutorialView.requestFullscreen) { tutStatus.textContent = 'This browser does not support full screen.'; return; }
+  tutorialView.requestFullscreen().catch((err) => { tutStatus.textContent = `Full screen was blocked: ${err.message}`; });
 }
 tutFullscreen.addEventListener('click', toggleTutFullscreen);
 document.addEventListener('fullscreenchange', () => {
