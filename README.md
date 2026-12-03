@@ -67,6 +67,15 @@ Then open http://localhost:3000 (or the hosted URL above) in **Chrome or Edge** 
 | Save as PDF | Downloads the score as a US Letter PDF (rendered in the browser; the browser's own Print still works too) |
 | Save as MP3 | Renders the playback with the piano samples and encodes it in the browser |
 
+## Tutorial tab
+
+Open the **Tutorial** tab and choose a `.mid` file: the notes fall onto an on-screen keyboard (one colour per track) while the piano plays them. Play/pause with the button or the space bar, drag the slider to seek, and change speed or zoom.
+
+- **Hide a note:** click it as it falls. Click a track's checkbox in the list to hide the whole track.
+- **Play hidden notes:** when ticked, hidden notes still sound; when off (the default) they are silent, so you can play them yourself.
+- **Outline hidden notes:** draws hidden notes as faint dashed outlines so you can click one to show it again. **Show all notes** restores everything.
+- Drum channels start hidden and never sound (the sampler is piano only).
+
 ## How it works
 
 - The browser reads your keyboard through the Web MIDI API; nothing runs server-side. The Node launcher just serves `public/`.

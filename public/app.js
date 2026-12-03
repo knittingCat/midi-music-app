@@ -862,7 +862,7 @@ function tapTempo() {
 
 tapTempoBtn.addEventListener('click', tapTempo);
 document.addEventListener('keydown', (e) => {
-  if (tapTempoBtn.disabled) return;
+  if (tapTempoBtn.disabled || document.getElementById('recordView').hidden) return;
   if (e.key.toLowerCase() === 't' && !e.metaKey && !e.ctrlKey && !e.altKey && e.target.tagName !== 'INPUT') {
     e.preventDefault();
     tapTempo();

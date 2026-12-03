@@ -45,9 +45,26 @@
   .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
   .playing text { fill: #d8321f; }
   .playing path { stroke: #d8321f; }
+  .tabs { display: flex; gap: 4px; padding: 8px 24px 0; background: var(--panel); border-bottom: 1px solid var(--border); }
+  .tab { background: none; color: var(--muted); border-radius: 6px 6px 0 0; padding: 8px 16px; border-bottom: 2px solid transparent; }
+  .tab:hover { background: var(--control-bg); }
+  .tab.active { color: var(--fg); border-bottom-color: var(--accent); }
+  .status-line { font-size: 13px; padding: 8px 24px; color: var(--muted); }
+  .tut-main { display: flex; gap: 16px; padding: 0 24px 24px; align-items: flex-start; }
+  .tut-tracks { width: 240px; flex: none; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 13px; }
+  .tut-tracks:empty { display: none; }
+  .tut-track { display: flex; align-items: center; gap: 8px; padding: 4px; }
+  .tut-track .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .tut-track .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tut-track .count { color: var(--faint); }
+  .tut-stage { flex: 1; min-width: 0; }
+  #tutCanvas { display: block; width: 100%; background: #16161a; border-radius: 8px; cursor: pointer; }
+  #tutSeek { width: 100%; margin-top: 8px; }
+  .tut-stage .status-line { padding: 4px 0; }
+  @media (max-width: 760px) { .tut-main { flex-direction: column; } .tut-tracks { width: auto; align-self: stretch; } }
   @media print {
     @page { margin: 12mm; }
-    header, .toolbar, #status, #log { display: none; }
+    header, .tabs, .toolbar, #status, #log, #tutorialView { display: none; }
     body { background: #fff; }
     #staffScroll { margin: 0; padding: 0; border: none; overflow: visible; min-height: 0; }
     #notation svg { width: 100% !important; height: auto !important; }
@@ -56,6 +73,12 @@
 </head>
 <body>
 <header><h1>MIDI Sheet Music Transcriber</h1></header>
+<nav class="tabs" role="tablist">
+  <button id="tabRecord" class="tab active" role="tab" aria-selected="true">Record</button>
+  <button id="tabTutorial" class="tab" role="tab" aria-selected="false">Tutorial</button>
+</nav>
+
+<div id="recordView">
 
 <div class="toolbar">
   <label>MIDI input
@@ -98,6 +121,47 @@
 
 <div id="staffScroll"><div id="notation"></div></div>
 <div id="log"></div>
+</div>
+
+<div id="tutorialView" hidden>
+  <div class="toolbar">
+    <label>MIDI file
+      <input type="file" id="tutFile" accept=".mid,.midi,audio/midi,audio/x-midi" />
+    </label>
+    <button id="tutPlay" disabled>&#9654; Play</button>
+    <label>Speed
+      <select id="tutSpeed">
+        <option value="0.5">50%</option>
+        <option value="0.75">75%</option>
+        <option value="1" selected>100%</option>
+        <option value="1.25">125%</option>
+      </select>
+    </label>
+    <label>Zoom
+      <select id="tutZoom">
+        <option value="8">Wide view</option>
+        <option value="4" selected>Normal</option>
+        <option value="2">Close up</option>
+      </select>
+    </label>
+    <label style="flex-direction:row;align-items:center;gap:6px" title="Hidden notes and tracks still sound during playback">
+      <input type="checkbox" id="tutPlayHidden" /> Play hidden notes
+    </label>
+    <label style="flex-direction:row;align-items:center;gap:6px" title="Draw hidden notes as faint outlines; click one to show it again">
+      <input type="checkbox" id="tutGhosts" /> Outline hidden notes
+    </label>
+    <button id="tutShowAll" class="secondary" disabled>Show all notes</button>
+  </div>
+  <div id="tutStatus" class="status-line">Choose a MIDI file to begin. Click a falling note to hide it.</div>
+  <div class="tut-main">
+    <div id="tutTracks" class="tut-tracks"></div>
+    <div class="tut-stage">
+      <canvas id="tutCanvas"></canvas>
+      <input type="range" id="tutSeek" min="0" max="0" step="0.01" value="0" disabled />
+      <div id="tutTime" class="status-line">0:00 / 0:00</div>
+    </div>
+  </div>
+</div>
 
 <script src="vendor/vexflow.js"></script>
 <script src="vendor/midiwriter.js"></script>
@@ -105,5 +169,6 @@
 <script src="vendor/lame.min.js"></script>
 <script src="vendor/jspdf.umd.min.js"></script>
 <script src="app.js"></script>
+<script src="tutorial.js"></script>
 </body>
 </html>
